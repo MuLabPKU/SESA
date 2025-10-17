@@ -1,0 +1,22 @@
+defaults:
+  - base
+
+# Enable serial generation for testing
+agent_proxy:
+  enable_serial_generation: True
+  max_turn: 2  # Reduce turns for testing (will generate 2^2 = 4 responses)
+
+# Reduce environment groups for testing
+es_manager:
+  train:
+    env_groups: 2
+    group_size: 4
+    env_configs:
+      tags: ["SimpleSokoban"]
+      n_groups: [2]
+  val:
+    env_groups: 2
+    group_size: 1
+    env_configs:
+      tags: ["SimpleSokoban"] 
+      n_groups: [2]

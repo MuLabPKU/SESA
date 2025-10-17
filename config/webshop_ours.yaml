@@ -1,0 +1,31 @@
+defaults:
+  - base
+
+micro_batch_size_per_gpu: 1
+ppo_mini_batch_size: 32
+model_path: /data/ksj/model/Qwen2.5-3B-Instruct
+
+trainer:
+  experiment_name: webshop
+
+seed:
+  train: 10000
+  val: 123
+
+agent_proxy:
+  max_turn: 9
+  max_actions_per_turn: 1
+  enable_serial_generation: True
+
+actor_rollout_ref:
+  rollout:
+    max_model_len: 17000
+    max_num_batched_tokens: 17000
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["WebShop"]
+  val:
+    env_configs:
+      tags: ["WebShop"]

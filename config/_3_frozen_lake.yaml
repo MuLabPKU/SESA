@@ -1,0 +1,23 @@
+defaults:
+  - base
+
+trainer:
+  experiment_name: frozenlake-main
+
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["FrozenLake"]
+  val:
+    env_configs:
+      tags: ["FrozenLake"]
+
+agent_proxy:
+  use_turn_scores: True # important to GAE when applying token-level rewards to token-level advantages. If False, will take the sum of scores as the reward for the last turn.
+  enable_think: True # False -> no think RL
+
+
+seed:
+  train: 12345
+  val: 123

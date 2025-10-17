@@ -1,0 +1,37 @@
+defaults:
+  - base
+
+micro_batch_size_per_gpu: 1
+ppo_mini_batch_size: 8
+model_path: /data/ksj/model/Qwen2.5-3B-Instruct
+
+trainer:
+  experiment_name: webshop
+  total_training_steps: 400
+
+
+agent_proxy:
+  max_turn: 9
+  max_actions_per_turn: 1
+  use_turn_scores: False # important to GAE when applying token-level rewards to token-level advantages. If False, will take the sum of scores as the reward for the last turn.
+  enable_think: False # False -> no think RL
+
+actor_rollout_ref:
+  rollout:
+    max_model_len: 15000
+    max_num_batched_tokens: 15000
+
+es_manager:
+  train:
+    env_groups: 8
+    group_size: 16
+    env_configs:
+      tags: ["WebShop"]
+      n_groups: [8] # If not set, all env names divide nums equally. Under the same group, the env config and env seed (prompt) are equal in each generation
+  val:
+    env_groups: 128
+    group_size: 1 # should be set to 1 because when val temperature is set to 0 and group size > 1, there will be repetitive prompts which leads to same trajectory.
+    env_configs:
+      tags: ["WebShop"]
+      n_groups: [128] # TODO: If not set, all env names divide nums equally. Under the same group, the env config and env seed (prompt) are equal in each generation
+
